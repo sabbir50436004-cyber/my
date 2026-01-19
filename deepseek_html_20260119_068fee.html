@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD SABBIR MIA | CEH Security Specialist • Web Penetration Tester</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Security Specialist Styles -->
+    <style>
+        :root {
+            --security-blue: #007bff;
+            --cyber-green: #28a745;
+            --warning-yellow: #ffc107;
+            --danger-red: #dc3545;
+            --dark-bg: #0d1117;
+            --card-bg: #161b22;
+            --text-light: #f8f9fa;
+            --cyan-400: #22d3ee;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 🔒 Matrix Number Rain - FIXED FOR ALL DEVICES */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.15;
+            overflow: hidden;
+        }
+        
+        .matrix-column {
+            position: absolute;
+            top: -100%;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--cyber-green);
+            font-size: 14px;
+            line-height: 1.2;
+            text-shadow: 0 0 5px var(--cyber-green);
+            animation: matrix-fall linear infinite;
+        }
+        
+        @keyframes matrix-fall {
+            to { top: 100vh; }
+        }
+        
+        /* 🚀 Welcome Animation */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 17, 23, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+        
+        .welcome-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            text-align: center;
+            background: linear-gradient(45deg, #007bff, #28a745, #ffc107);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: welcome-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes welcome-glow {
+            from { text-shadow: 0 0 10px rgba(0, 123, 255, 0.5); }
+            to { text-shadow: 0 0 30px rgba(40, 167, 69, 0.7), 0 0 40px rgba(40, 167, 69, 0.4); }
+        }
+        
+        /* 🛡️ Security Logo */
+        .security-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--security-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .security-logo::before {
+            content: '🛡️';
+            font-size: 1.5rem;
+            animation: shield-pulse 2s infinite;
+        }
+        
+        @keyframes shield-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* 🚀 Hero Section - FIXED FOR MOBILE */
+        .hero-section {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            background: linear-gradient(135deg, rgba(13, 17, 23, 0.9), rgba(22, 27, 34, 0.9));
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+        }
+        
+        .hero-content {
+            text-align: center;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 100px);
+        }
+        
+        /* 🎯 Professional Introduction */
+        .intro-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(40, 167, 69, 0.2);
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(0, 123, 255, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--security-blue), 
+                var(--cyber-green), 
+                var(--warning-yellow));
+        }
+        
+        /* 🔥 3D Name Effect */
+        .name-3d {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(45deg, 
+                var(--security-blue) 0%, 
+                var(--cyber-green) 50%, 
+                var(--warning-yellow) 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .name-3d::after {
+            content: 'MD SABBIR MIA';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            background: linear-gradient(45deg, 
+                var(--danger-red) 0%, 
+                var(--warning-yellow) 50%, 
+                var(--cyber-green) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            z-index: -1;
+            filter: blur(3px);
+            opacity: 0.5;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* 🎨 Professional Tags */
+        .pro-tag {
+            display: inline-block;
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: var(--cyber-green);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            margin: 0.3rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .pro-tag:hover {
+            background: rgba(40, 167, 69, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.2);
+        }
+        
+        /* 📊 Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cyber-green);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--security-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* 🛠️ Services Section - ONLY 2 SERVICES */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 123, 255, 0.1), 
+                transparent);
+            transition: 0.5s;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--security-blue);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(0, 123, 255, 0.1);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--security-blue), var(--cyber-green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .price-badge {
+            background: linear-gradient(45deg, var(--cyber-green), #20c997);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        /* 🎯 Navigation - RESPONSIVE */
+        .nav-container {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(40, 167, 69, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .nav-link:hover {
+            background: rgba(0, 123, 255, 0.1);
+            color: var(--security-blue);
+        }
+        
+        .nav-link.active {
+            color: var(--cyan-400);
+            border-bottom: 2px solid var(--cyan-400);
+            background: transparent;
+            box-shadow: none;
+        }
+        
+        /* 📱 Mobile Specific Fix */
+        @media (max-width: 768px) {
+            .intro-card {
+                padding: 1.5rem;
+                margin: 1rem;
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+            
+            .name-3d {
+                font-size: 2rem;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-link {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .hero-section {
+                padding-top: 80px;
+                align-items: flex-start;
+            }
+            
+            .hero-content {
+                min-height: calc(100vh - 80px);
+                align-items: flex-start;
+                padding-top: 1rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* ✨ Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 🔧 Tool Tags */
+        .tool-tag {
+            display: inline-block;
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            color: var(--warning-yellow);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            margin: 0.2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+        
+        /* 🎫 Contact Form */
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(40, 167, 69, 0.2);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--text-light);
+            width: 100%;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--cyber-green);
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+        
+        /* 🏆 Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--security-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--security-blue), var(--cyber-green));
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 🚀 Welcome Animation -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-text">
+            <div>WELCOME</div>
+            <div style="font-size: clamp(1rem, 4vw, 1.5rem); margin-top: 20px; color: #28a745;">
+                CEH Security Specialist Portfolio
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔢 Matrix Background - FIXED -->
+    <div class="matrix-bg" id="matrixBg"></div>
+
+    <!-- 🚀 Navigation -->
+    <nav class="nav-container fixed w-full z-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <!-- Security Logo -->
+                <a href="#home" class="security-logo">
+                    SECURITY
+                </a>
+                
+                <!-- Navigation Links -->
+                <div class="flex flex-wrap justify-center gap-2">
+                    <a href="#home" class="nav-link active">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="#about" class="nav-link">
+                        <i class="fas fa-user mr-2"></i>About
+                    </a>
+                    <a href="#services" class="nav-link">
+                        <i class="fas fa-tools mr-2"></i>Services
+                    </a>
+                    <a href="#skills" class="nav-link">
+                        <i class="fas fa-code mr-2"></i>Skills
+                    </a>
+                    <a href="#contact" class="nav-link">
+                        <i class="fas fa-envelope mr-2"></i>Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🏆 Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="hero-content">
+                <!-- Introduction Card -->
+                <div class="intro-card">
+                    <!-- 3D Name -->
+                    <h1 class="name-3d">MD SABBIR MIA</h1>
+                    
+                    <!-- Professional Title -->
+                    <div class="mb-6">
+                        <div class="pro-tag">CEH Certified Ethical Hacker</div>
+                        <div class="pro-tag">Web Penetration Testing</div>
+                        <div class="pro-tag">Security Researcher</div>
+                    </div>
+                    
+                    <!-- Personal Info -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="text-left">
+                            <h3 class="text-xl font-bold mb-4 text-cyan-400">
+                                <i class="fas fa-graduation-cap mr-2"></i>Education
+                            </h3>
+                            <div class="bg-gray-800/50 p-4 rounded-lg">
+                                <p class="text-lg font-semibold">LLB Student</p>
+                                <p class="text-green-400">Prime University</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-left">
+                            <h3 class="text-xl font-bold mb-4 text-cyan-400">
+                                <i class="fas fa-certificate mr-2"></i>Certification
+                            </h3>
+                            <div class="bg-gray-800/50 p-4 rounded-lg">
+                                <p class="text-lg font-semibold">CEH Certified</p>
+                                <p class="text-green-400">Creative IT Institute</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mission Statement -->
+                    <div class="mb-8 p-4 bg-blue-900/20 border-l-4 border-cyan-400 rounded-r-lg">
+                        <p class="text-gray-300 italic">
+                            <i class="fas fa-quote-left text-cyan-400 mr-2"></i>
+                            "As a Certified Ethical Hacker and Security Researcher, my mission is to protect digital 
+                            assets by thinking like a hacker and defending like a guardian. I bridge the gap between 
+                            legal studies and cybersecurity, bringing unique perspectives to security challenges."
+                        </p>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <p class="text-gray-400">Projects Completed</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">100%</div>
+                            <p class="text-gray-400">Client Satisfaction</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <p class="text-gray-400">Security Monitoring</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">CEH</div>
+                            <p class="text-gray-400">Certified Ethical Hacker</p>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap justify-center gap-4 mt-8">
+                        <a href="#contact" class="bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 text-white font-bold py-3 px-6 md:px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg text-sm md:text-base">
+                            <i class="fas fa-briefcase mr-2"></i>Hire Me Now
+                        </a>
+                        <a href="#services" class="border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black font-bold py-3 px-6 md:px-8 rounded-full transition-all duration-300 transform hover:scale-105 text-sm md:text-base">
+                            <i class="fas fa-eye mr-2"></i>View Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 👤 About Section -->
+    <section id="about" class="py-16 md:py-20 bg-gray-900/50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="section-header">
+                <h2>About The Security Specialist</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                <!-- Identity Card -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-400">Identity</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-user text-green-400 mr-4 text-xl"></i>
+                            <div>
+                                <div class="text-gray-400">Name</div>
+                                <div class="text-lg font-semibold">MD SABBIR MIA</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-graduation-cap text-green-400 mr-4 text-xl"></i>
+                            <div>
+                                <div class="text-gray-400">Education</div>
+                                <div class="text-lg font-semibold">LLB (Running) - Prime University</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-certificate text-green-400 mr-4 text-xl"></i>
+                            <div>
+                                <div class="text-gray-400">Certification</div>
+                                <div class="text-lg font-semibold">CEH Certified Ethical Hacker</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-green-400 mr-4 text-xl"></i>
+                            <div>
+                                <div class="text-gray-400">Location</div>
+                                <div class="text-lg font-semibold">Dhaka, Bangladesh</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Specializations -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-400">Specializations</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-800/50 p-4 rounded-lg text-center">
+                            <i class="fas fa-laptop-code text-green-400 text-2xl mb-2"></i>
+                            <div class="font-semibold">Web App Pentesting</div>
+                        </div>
+                        <div class="bg-gray-800/50 p-4 rounded-lg text-center">
+                            <i class="fas fa-network-wired text-green-400 text-2xl mb-2"></i>
+                            <div class="font-semibold">Network Security</div>
+                        </div>
+                        <div class="bg-gray-800/50 p-4 rounded-lg text-center">
+                            <i class="fas fa-search text-green-400 text-2xl mb-2"></i>
+                            <div class="font-semibold">Vulnerability Assessment</div>
+                        </div>
+                        <div class="bg-gray-800/50 p-4 rounded-lg text-center">
+                            <i class="fas fa-headset text-green-400 text-2xl mb-2"></i>
+                            <div class="font-semibold">Security Consulting</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Freelance Status -->
+                    <div class="mt-6 p-4 bg-green-900/20 border border-green-500/30 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-user-tie text-green-400 text-2xl mr-3"></i>
+                            <div>
+                                <div class="font-bold">Freelancer</div>
+                                <div class="text-green-400">Available for Hire</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💼 Services Section - ONLY 2 SERVICES -->
+    <section id="services" class="py-16 md:py-20 bg-dark-bg">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="section-header">
+                <h2>Professional Security Services</h2>
+            </div>
+            
+            <div class="service-grid">
+                <!-- Service 1: Full Web Penetration Testing -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Full Web Penetration Testing</h3>
+                    <p class="text-gray-300 mb-6">
+                        Comprehensive security testing of web applications to identify and exploit vulnerabilities before malicious hackers do.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>OWASP Top 10 Testing</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>Authentication Bypass Testing</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>SQL Injection & XSS Testing</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>API Security Testing</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>Detailed Security Report</span>
+                        </div>
+                    </div>
+                    
+                    <div class="price-badge">Starting at $500</div>
+                    <button onclick="selectService('Full Web Penetration Testing')" class="mt-4 w-full bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 text-white font-bold py-3 rounded-lg transition">
+                        <i class="fas fa-shopping-cart mr-2"></i>Order Now
+                    </button>
+                </div>
+                
+                <!-- Service 2: Vulnerability Scanning -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Vulnerability Scanning</h3>
+                    <p class="text-gray-300 mb-6">
+                        Automated scanning to detect security vulnerabilities across your web applications and network infrastructure.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>Automated Vulnerability Detection</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>Network Vulnerability Scanning</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>Web Application Scanning</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>Risk Prioritization</span>
+                        </div>
+                        <div class="flex items-center text-green-400">
+                            <i class="fas fa-check-circle mr-3"></i>
+                            <span>Remediation Guidance</span>
+                        </div>
+                    </div>
+                    
+                    <div class="price-badge">Starting at $150</div>
+                    <button onclick="selectService('Vulnerability Scanning')" class="mt-4 w-full bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 text-white font-bold py-3 rounded-lg transition">
+                        <i class="fas fa-shopping-cart mr-2"></i>Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⚡ Skills Section -->
+    <section id="skills" class="py-16 md:py-20 bg-gray-900/50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="section-header">
+                <h2>Cyber Security Specialist Arsenal</h2>
+            </div>
+            
+            <!-- Skills Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="service-card text-center">
+                    <i class="fab fa-linux text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Kali Linux</h3>
+                    <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden mt-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-green-500 h-full rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+                
+                <div class="service-card text-center">
+                    <i class="fas fa-network-wired text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Network Pentesting</h3>
+                    <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden mt-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-green-500 h-full rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+                
+                <div class="service-card text-center">
+                    <i class="fas fa-bug text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Vulnerability Research</h3>
+                    <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden mt-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-green-500 h-full rounded-full" style="width: 88%"></div>
+                    </div>
+                </div>
+                
+                <div class="service-card text-center">
+                    <i class="fas fa-shield-alt text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Security Tools</h3>
+                    <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden mt-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-green-500 h-full rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Tools -->
+            <div class="service-card">
+                <h3 class="text-2xl font-bold mb-6 text-cyan-400">
+                    <i class="fas fa-toolbox mr-2"></i>Professional Security Tools
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="tool-tag">Wireshark</span>
+                    <span class="tool-tag">Nmap</span>
+                    <span class="tool-tag">Burp Suite</span>
+                    <span class="tool-tag">Metasploit</span>
+                    <span class="tool-tag">Nessus</span>
+                    <span class="tool-tag">OpenVAS</span>
+                    <span class="tool-tag">John the Ripper</span>
+                    <span class="tool-tag">Hashcat</span>
+                    <span class="tool-tag">Aircrack-ng</span>
+                    <span class="tool-tag">SQLMap</span>
+                    <span class="tool-tag">Nikto</span>
+                    <span class="tool-tag">OWASP ZAP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📞 Contact Section -->
+    <section id="contact" class="py-16 md:py-20 bg-dark-bg">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="section-header">
+                <h2>Contact The Security Specialist</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <div class="service-card h-full">
+                        <h3 class="text-2xl font-bold mb-6 text-cyan-400">
+                            <i class="fas fa-address-card mr-2"></i>Get In Touch
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-green-400 text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <div class="font-bold">Email</div>
+                                    <div class="text-green-400">sabbir50436004@gmail.com</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-green-400 text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <div class="font-bold">Phone/WhatsApp</div>
+                                    <div class="text-green-400">+8801750436004</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-green-400 text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <div class="font-bold">Location</div>
+                                    <div class="text-green-400">Dhaka, Bangladesh</div>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-6 border-t border-gray-700">
+                                <h4 class="font-bold mb-4">Working Hours</h4>
+                                <div class="text-green-400">24/7 Emergency Support Available</div>
+                                <div class="text-gray-300 text-sm mt-2">Standard Response: Within 24 Hours</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div>
+                    <form id="contactForm" class="contact-form">
+                        <div class="mb-6">
+                            <label class="block mb-2 text-gray-300">Your Name</label>
+                            <input type="text" class="form-input" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block mb-2 text-gray-300">Your Email</label>
+                            <input type="email" class="form-input" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block mb-2 text-gray-300">Service Needed</label>
+                            <select class="form-input" required>
+                                <option value="">Select a service</option>
+                                <option value="full-web-pentesting">Full Web Penetration Testing</option>
+                                <option value="vulnerability-scanning">Vulnerability Scanning</option>
+                                <option value="other">Other Security Service</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block mb-2 text-gray-300">Message</label>
+                            <textarea class="form-input h-40" placeholder="Describe your security needs..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-green-500 hover:from-blue-700 hover:to-green-600 text-white font-bold py-3 rounded-lg transition transform hover:scale-105">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Secure Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-8 border-t border-green-500/20">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <div class="text-2xl font-bold mb-4 security-logo inline-flex">
+                SECURITY
+            </div>
+            <p class="text-gray-400 mb-4">CEH Certified Ethical Hacker • Web Penetration Tester • Security Researcher</p>
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="text-gray-400 hover:text-blue-400 transition">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gray-300 transition">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                    <i class="fab fa-facebook text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                    <i class="fab fa-twitter text-2xl"></i>
+                </a>
+            </div>
+            <p class="text-gray-600 text-sm">© 2024 MD SABBIR MIA. All rights reserved. Ethical Security Services Only.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 🚀 Welcome Animation
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('welcomeOverlay').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('welcomeOverlay').style.display = 'none';
+                }, 1000);
+            }, 2000);
+        });
+        
+        // 🔢 Matrix Rain Background - FIXED FOR ALL DEVICES
+        function createMatrixRain() {
+            const matrixBg = document.getElementById('matrixBg');
+            matrixBg.innerHTML = '';
+            
+            // Adjust number of columns based on screen width
+            const columns = Math.floor(window.innerWidth / 25);
+            
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = `${(i * 25)}px`;
+                column.style.animationDuration = `${Math.random() * 5 + 10}s`;
+                column.style.animationDelay = `${Math.random() * 2}s`;
+                column.style.fontSize = `${Math.random() * 8 + 12}px`;
+                
+                // Create binary numbers (0 and 1)
+                let binaryString = '';
+                const length = Math.floor(Math.random() * 15) + 10;
+                for (let j = 0; j < length; j++) {
+                    binaryString += Math.random() > 0.5 ? '1' : '0';
+                    if (j < length - 1) binaryString += '<br>';
+                }
+                
+                column.innerHTML = binaryString;
+                matrixBg.appendChild(column);
+            }
+        }
+        
+        // 🎯 Smooth Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Get target section
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Scroll to section
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 📧 Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            // Show loading
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate sending
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Message Sent!';
+                submitBtn.classList.remove('bg-gradient-to-r', 'from-blue-600', 'to-green-500');
+                submitBtn.classList.add('bg-green-500');
+                
+                // Reset form
+                setTimeout(() => {
+                    this.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('bg-green-500');
+                    submitBtn.classList.add('bg-gradient-to-r', 'from-blue-600', 'to-green-500');
+                    
+                    alert('✅ Message sent successfully! I will contact you within 24 hours.');
+                }, 2000);
+            }, 1500);
+        });
+        
+        // 💼 Service Selection
+        function selectService(serviceName) {
+            const form = document.getElementById('contactForm');
+            const select = form.querySelector('select');
+            
+            // Find and select the service
+            Array.from(select.options).forEach(option => {
+                if (option.text.toLowerCase().includes(serviceName.toLowerCase())) {
+                    select.value = option.value;
+                }
+            });
+            
+            // Scroll to contact form
+            document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+            
+            // Show notification
+            alert(`🔒 ${serviceName} selected! Please fill out the form to proceed.`);
+        }
+        
+        // 📱 Active Section Detection
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= (sectionTop - 150)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // 🚀 Initialize
+        window.addEventListener('load', () => {
+            createMatrixRain();
+            updateActiveNav();
+        });
+        
+        // 🔄 Handle Scroll and Resize
+        window.addEventListener('scroll', updateActiveNav);
+        window.addEventListener('resize', createMatrixRain);
+    </script>
+</body>
+</html>
